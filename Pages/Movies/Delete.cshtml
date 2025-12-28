@@ -1,0 +1,59 @@
+@page
+@model MovieRazorPages.Pages.Movies.DeleteModel
+@{
+    ViewData["Title"] = "Видалити фільм";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="alert alert-warning">
+        <h4>Ви впевнені, що хочете видалити цей фільм?</h4>
+    </div>
+
+    <div class="movie-details">
+        <div class="details-poster">
+            @if (!string.IsNullOrEmpty(Model.Movie.PosterUrl))
+            {
+                <img src="@Model.Movie.PosterUrl" alt="@Model.Movie.Title" onerror="this.src='/images/no-poster.jpg'" />
+            }
+            else
+            {
+                <img src="/images/no-poster.jpg" alt="Немає постера" />
+            }
+        </div>
+        <div class="details-info">
+            <h2>@Model.Movie.Title</h2>
+            
+            <div class="detail-row">
+                <span class="label">Режисер:</span>
+                <span class="value">@Model.Movie.Director</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Жанр:</span>
+                <span class="value">@Model.Movie.Genre</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Рік випуску:</span>
+                <span class="value">@Model.Movie.Year</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Опис:</span>
+            </div>
+            <div class="description">
+                <p>@Model.Movie.Description</p>
+            </div>
+
+            <form method="post">
+                <input type="hidden" asp-for="Movie.Id" />
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-danger">Підтвердити видалення</button>
+                    <a asp-page="/Index" class="btn btn-secondary">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

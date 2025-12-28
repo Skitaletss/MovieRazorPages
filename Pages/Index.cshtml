@@ -1,0 +1,55 @@
+@page
+@model MovieRazorPages.Pages.IndexModel
+@{
+    ViewData["Title"] = "Топ-10 найкращих фільмів";
+}
+
+<div class="container">
+    <div class="header-section">
+        <h1>@ViewData["Title"]</h1>
+        <a asp-page="/Movies/Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Додати новий фільм
+        </a>
+    </div>
+
+    @if (Model.Movies == null || !Model.Movies.Any())
+    {
+        <div class="alert alert-info">
+            <p>Немає доступних фільмів. Додайте перший фільм!</p>
+        </div>
+    }
+    else
+    {
+        <div class="movies-grid">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="movie-card">
+                    <div class="movie-poster">
+                        @if (!string.IsNullOrEmpty(movie.PosterUrl))
+                        {
+                            <img src="@movie.PosterUrl" alt="@movie.Title" onerror="this.src='/images/no-poster.jpg'" />
+                        }
+                        else
+                        {
+                            <img src="/images/no-poster.jpg" alt="Немає постера" />
+                        }
+                    </div>
+                    <div class="movie-info">
+                        <h3>@movie.Title</h3>
+                        <p class="movie-director"><strong>Режисер:</strong> @movie.Director</p>
+                        <p class="movie-meta">
+                            <span class="genre">@movie.Genre</span>
+                            <span class="year">@movie.Year</span>
+                        </p>
+                        <p class="movie-description">@(movie.Description.Length > 150 ? movie.Description.Substring(0, 150) + "..." : movie.Description)</p>
+                        <div class="movie-actions">
+                            <a asp-page="/Movies/Details" asp-route-id="@movie.Id" class="btn btn-sm btn-info">Деталі</a>
+                            <a asp-page="/Movies/Edit" asp-route-id="@movie.Id" class="btn btn-sm btn-warning">Редагувати</a>
+                            <a asp-page="/Movies/Delete" asp-route-id="@movie.Id" class="btn btn-sm btn-danger">Видалити</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

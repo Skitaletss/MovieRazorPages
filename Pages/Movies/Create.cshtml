@@ -1,0 +1,61 @@
+@page
+@model MovieRazorPages.Pages.Movies.CreateModel
+@{
+    ViewData["Title"] = "Додати новий фільм";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="form-container">
+        <form method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Movie.Title" class="control-label"></label>
+                <input asp-for="Movie.Title" class="form-control" />
+                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Movie.Director" class="control-label"></label>
+                <input asp-for="Movie.Director" class="form-control" />
+                <span asp-validation-for="Movie.Director" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Movie.Genre" class="control-label"></label>
+                <input asp-for="Movie.Genre" class="form-control" />
+                <span asp-validation-for="Movie.Genre" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Movie.Year" class="control-label"></label>
+                <input asp-for="Movie.Year" type="number" class="form-control" />
+                <span asp-validation-for="Movie.Year" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Movie.PosterFile" class="control-label"></label>
+                <input asp-for="Movie.PosterFile" type="file" class="form-control" accept="image/*" />
+                <span asp-validation-for="Movie.PosterFile" class="text-danger"></span>
+                <small class="form-text text-muted">Оберіть зображення постера (JPG, PNG, GIF)</small>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Movie.Description" class="control-label"></label>
+                <textarea asp-for="Movie.Description" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="Movie.Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a asp-page="/Index" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

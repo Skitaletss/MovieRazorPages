@@ -1,0 +1,53 @@
+@page
+@model MovieRazorPages.Pages.Movies.DetailsModel
+@{
+    ViewData["Title"] = "Деталі фільму";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="movie-details">
+        <div class="details-poster">
+            @if (!string.IsNullOrEmpty(Model.Movie.PosterUrl))
+            {
+                <img src="@Model.Movie.PosterUrl" alt="@Model.Movie.Title" onerror="this.src='/images/no-poster.jpg'" />
+            }
+            else
+            {
+                <img src="/images/no-poster.jpg" alt="Немає постера" />
+            }
+        </div>
+        <div class="details-info">
+            <h2>@Model.Movie.Title</h2>
+            
+            <div class="detail-row">
+                <span class="label">Режисер:</span>
+                <span class="value">@Model.Movie.Director</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Жанр:</span>
+                <span class="value">@Model.Movie.Genre</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Рік випуску:</span>
+                <span class="value">@Model.Movie.Year</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="label">Опис:</span>
+            </div>
+            <div class="description">
+                <p>@Model.Movie.Description</p>
+            </div>
+
+            <div class="action-buttons">
+                <a asp-page="/Movies/Edit" asp-route-id="@Model.Movie.Id" class="btn btn-warning">Редагувати</a>
+                <a asp-page="/Movies/Delete" asp-route-id="@Model.Movie.Id" class="btn btn-danger">Видалити</a>
+                <a asp-page="/Index" class="btn btn-secondary">Повернутися до списку</a>
+            </div>
+        </div>
+    </div>
+</div>
